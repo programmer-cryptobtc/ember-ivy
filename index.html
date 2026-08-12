@@ -1,0 +1,1879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EMBER &amp; IVY — Modern British Dining, Soho, London</title>
+<meta name="description" content="EMBER & IVY is a modern British restaurant in Soho, London, serving seasonal contemporary cuisine in an intimate, atmospheric dining room. Reserve your table for dinner, celebrations or private dining.">
+
+<!-- Open Graph -->
+<meta property="og:type" content="restaurant">
+<meta property="og:title" content="EMBER & IVY — Modern British Dining, Soho, London">
+<meta property="og:description" content="Contemporary British cuisine, seasonal ingredients and an intimate atmosphere in the heart of London.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1578474846511-04ba529f0b88?q=80&w=1600&auto=format&fit=crop">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 fill=%22%2314110E%22/><path d=%22M16 6c3 4-1 5-1 9a4 4 0 108 0c0-3-2-4-2-7 4 2 6 6 6 10a11 11 0 11-22 0c0-5 3-9 11-12z%22 fill=%22%23AD8A5C%22/></svg>">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+
+
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "name": "Ember & Ivy",
+  "servesCuisine": ["Modern British", "European"],
+  "priceRange": "£££",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "120 Covent Garden",
+    "addressLocality": "Soho, London",
+    "addressCountry": "GB"
+  },
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday"], "opens": "17:30", "closes": "23:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday","Saturday"], "opens": "17:30", "closes": "00:00" }
+  ],
+  "description": "Fictional demonstration restaurant — modern British dining in Soho, London."
+}
+</script>
+<style>
+/* ==========================================================================
+   EMBER & IVY — Design Tokens
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Work+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root{
+  /* ---- Color: warm near-black ground, ivory paper, restrained bronze ---- */
+  --color-charcoal:      #14110E;   /* primary dark ground */
+  --color-charcoal-2:    #1B1712;   /* raised dark panel */
+  --color-charcoal-3:    #241F19;   /* hover / border on dark */
+  --color-ivory:         #F3EDE3;   /* primary light ground */
+  --color-ivory-2:       #EAE2D4;   /* raised light panel */
+  --color-stone:         #C9C0AF;   /* muted cream / secondary text on dark */
+  --color-stone-dim:     #8A8073;   /* tertiary text on dark */
+  --color-ink:           #2A2620;   /* body text on light */
+  --color-ink-dim:       #5C564C;   /* secondary text on light */
+  --color-bronze:        #AD8A5C;   /* champagne / bronze accent */
+  --color-bronze-bright: #C9A56E;   /* bronze, hover state */
+  --color-ember:         #8A3F26;   /* deep ember accent, used sparingly */
+  --color-line:          rgba(173,138,92,0.22); /* hairline dividers */
+  --color-line-light:    rgba(42,38,32,0.14);
+
+  /* ---- Type ---- */
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body:    'Work Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --tracking-wide: 0.16em;
+  --tracking-wider: 0.28em;
+
+  /* ---- Spacing scale ---- */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs:  0.75rem;
+  --space-sm:  1.25rem;
+  --space-md:  2rem;
+  --space-lg:  3.5rem;
+  --space-xl:  6rem;
+  --space-2xl: 9rem;
+  --space-3xl: 13rem;
+
+  /* ---- Motion ---- */
+  --ease-premium: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-soft:    cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast:  0.4s;
+  --dur-med:   0.9s;
+  --dur-slow:  1.6s;
+
+  /* ---- Layout ---- */
+  --container-max: 1400px;
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --radius-sm: 2px;
+  --radius-md: 3px;
+}
+
+@media (prefers-reduced-motion: reduce){
+  :root{
+    --dur-fast: 0.001s;
+    --dur-med: 0.001s;
+    --dur-slow: 0.001s;
+  }
+}
+
+
+/* ==========================================================================
+   EMBER & IVY — Base
+   ========================================================================== */
+
+*, *::before, *::after{ box-sizing: border-box; }
+
+html{
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior: auto; }
+}
+
+body{
+  margin: 0;
+  background: var(--color-charcoal);
+  color: var(--color-ivory);
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+body.no-scroll{ overflow: hidden; height: 100%; }
+
+img{ max-width: 100%; display: block; }
+svg{ display: block; }
+
+h1,h2,h3,h4,p,figure{ margin: 0; }
+
+a{ color: inherit; text-decoration: none; }
+
+button{
+  font-family: inherit;
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+input, select, textarea{
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+ul{ list-style: none; margin: 0; padding: 0; }
+
+/* ---- Focus states: always visible, never suppressed ---- */
+:focus-visible{
+  outline: 1px solid var(--color-bronze-bright);
+  outline-offset: 4px;
+}
+a:focus-visible, button:focus-visible{
+  outline: 1px solid var(--color-bronze-bright);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* ---- Typography scale ---- */
+.display-1{
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.75rem, 7vw, 6.75rem);
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+}
+.display-2{
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.25rem, 5vw, 4.25rem);
+  line-height: 1.03;
+  letter-spacing: -0.008em;
+}
+.display-3{
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+  line-height: 1.08;
+}
+.eyebrow{
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--color-bronze);
+  font-weight: 500;
+}
+.body-lg{
+  font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+  line-height: 1.65;
+  font-weight: 300;
+}
+.body-md{
+  font-size: 1rem;
+  line-height: 1.7;
+  font-weight: 300;
+}
+.label{
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.on-light{ color: var(--color-ink); }
+.on-light .body-lg, .on-light .body-md{ color: var(--color-ink-dim); }
+
+/* ---- Layout helpers ---- */
+.container{
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.visually-hidden{
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0; padding: 0; margin: -1px;
+}
+
+.skip-link{
+  position: absolute;
+  left: var(--space-sm);
+  top: -60px;
+  background: var(--color-ivory);
+  color: var(--color-charcoal);
+  padding: 0.85em 1.4em;
+  z-index: 200;
+  transition: top var(--dur-fast) var(--ease-soft);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+}
+.skip-link:focus{ top: var(--space-sm); }
+
+/* Custom cursor cursor-hiding: only when JS enables it on capable devices */
+.cursor-enabled, .cursor-enabled a, .cursor-enabled button{
+  cursor: none;
+}
+
+
+/* ==========================================================================
+   EMBER & IVY — Layout
+   ========================================================================== */
+
+/* ---------------------------- Loader ---------------------------- */
+.loader{
+  position: fixed; inset: 0;
+  background: var(--color-charcoal);
+  z-index: 300;
+  display: flex; align-items: center; justify-content: center;
+  transition: opacity var(--dur-med) var(--ease-premium), visibility var(--dur-med) var(--ease-premium);
+}
+.loader svg{ width: 46px; height: 46px; opacity: 0; animation: loaderMark 1.6s var(--ease-soft) forwards; }
+.loader.is-hidden{ opacity: 0; visibility: hidden; pointer-events: none; }
+
+/* ---------------------------- Nav ---------------------------- */
+.nav{
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: var(--space-sm) var(--gutter);
+  display: flex; align-items: center; justify-content: space-between;
+  transition: padding var(--dur-fast) var(--ease-soft),
+              background-color var(--dur-fast) var(--ease-soft),
+              backdrop-filter var(--dur-fast) var(--ease-soft),
+              border-color var(--dur-fast) var(--ease-soft);
+  border-bottom: 1px solid transparent;
+}
+.nav.is-scrolled{
+  padding-block: var(--space-2xs);
+  background-color: rgba(20,17,14,0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom-color: var(--color-line);
+}
+.nav__brand{
+  display: flex; align-items: center; gap: 0.65em;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  letter-spacing: 0.03em;
+}
+.nav__brand svg{ width: 26px; height: 26px; flex-shrink: 0; }
+.nav__links{
+  display: none;
+}
+.nav__link{
+  position: relative;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-stone);
+  padding-block: 0.3em;
+  transition: color var(--dur-fast) var(--ease-soft);
+}
+.nav__link::after{
+  content: '';
+  position: absolute; left: 0; right: 100%; bottom: -2px;
+  height: 1px; background: var(--color-bronze-bright);
+  transition: right var(--dur-fast) var(--ease-premium);
+}
+.nav__link:hover, .nav__link:focus-visible{ color: var(--color-ivory); }
+.nav__link:hover::after, .nav__link:focus-visible::after{ right: 0; }
+
+.nav__actions{ display: flex; align-items: center; gap: var(--space-sm); }
+
+.nav__toggle{
+  display: flex; flex-direction: column; justify-content: center;
+  gap: 5px; width: 32px; height: 32px; padding: 0;
+}
+.nav__toggle span{
+  width: 100%; height: 1px; background: var(--color-ivory);
+  transition: transform var(--dur-fast) var(--ease-soft), opacity var(--dur-fast) var(--ease-soft);
+}
+.nav__toggle[aria-expanded="true"] span:nth-child(1){ transform: translateY(6px) rotate(45deg); }
+.nav__toggle[aria-expanded="true"] span:nth-child(2){ opacity: 0; }
+.nav__toggle[aria-expanded="true"] span:nth-child(3){ transform: translateY(-6px) rotate(-45deg); }
+
+/* ---- Mobile fullscreen menu ---- */
+.mobile-menu{
+  position: fixed; inset: 0; z-index: 90;
+  background: var(--color-charcoal);
+  display: flex; flex-direction: column; justify-content: center;
+  padding: var(--space-xl) var(--gutter);
+  opacity: 0; visibility: hidden;
+  transition: opacity var(--dur-fast) var(--ease-soft), visibility var(--dur-fast) var(--ease-soft);
+}
+.mobile-menu.is-open{ opacity: 1; visibility: visible; }
+.mobile-menu__links{ display: flex; flex-direction: column; gap: var(--space-sm); }
+.mobile-menu__links a{
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 9vw, 3rem);
+  color: var(--color-ivory);
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity var(--dur-fast) var(--ease-soft), transform var(--dur-fast) var(--ease-soft), color var(--dur-fast);
+}
+.mobile-menu.is-open .mobile-menu__links a{ opacity: 1; transform: translateY(0); }
+.mobile-menu__links a:hover{ color: var(--color-bronze-bright); }
+.mobile-menu__foot{
+  margin-top: var(--space-xl);
+  display: flex; justify-content: space-between; align-items: flex-end;
+  color: var(--color-stone-dim);
+  opacity: 0; transition: opacity var(--dur-fast) var(--ease-soft) 0.3s;
+}
+.mobile-menu.is-open .mobile-menu__foot{ opacity: 1; }
+
+@media (min-width: 900px){
+  .nav__links{ display: flex; align-items: center; gap: var(--space-lg); }
+  .nav__toggle{ display: none; }
+}
+
+/* ---------------------------- Hero ---------------------------- */
+.hero{
+  position: relative;
+  min-height: 100svh;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: var(--space-2xl) var(--gutter) var(--space-xl);
+  overflow: hidden;
+}
+.hero__media{
+  position: absolute; inset: 0;
+  z-index: -1;
+}
+.hero__media img{
+  width: 100%; height: 100%; object-fit: cover;
+  opacity: 0;
+  transform: scale(1.08);
+  transition: opacity 2.2s var(--ease-soft), transform 3.4s var(--ease-soft);
+}
+.is-loaded .hero__media img{ opacity: 1; transform: scale(1); }
+.hero__media::after{
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(180deg, rgba(20,17,14,0.55) 0%, rgba(20,17,14,0.35) 38%, rgba(20,17,14,0.92) 100%),
+    linear-gradient(90deg, rgba(20,17,14,0.55) 0%, rgba(20,17,14,0.05) 45%);
+}
+
+.hero__eyebrow{
+  display: flex; align-items: center; gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+.hero__eyebrow .rule{ width: 40px; height: 1px; background: var(--color-bronze); }
+
+.hero__headline{ max-width: 18ch; overflow: hidden; }
+.hero__headline .line{ overflow: hidden; }
+.hero__headline .line span{
+  display: inline-block;
+  transform: translateY(115%);
+  transition: transform 1s var(--ease-premium);
+}
+.is-loaded .hero__headline .line span{ transform: translateY(0); }
+
+.hero__sub{
+  max-width: 42ch;
+  margin-top: var(--space-md);
+  color: var(--color-stone);
+  opacity: 0; transform: translateY(10px);
+  transition: opacity var(--dur-med) var(--ease-soft), transform var(--dur-med) var(--ease-soft);
+}
+.is-loaded .hero__sub{ opacity: 1; transform: translateY(0); }
+
+.hero__actions{
+  display: flex; flex-wrap: wrap; gap: var(--space-sm);
+  margin-top: var(--space-lg);
+  opacity: 0; transform: translateY(10px);
+  transition: opacity var(--dur-med) var(--ease-soft), transform var(--dur-med) var(--ease-soft);
+}
+.is-loaded .hero__actions{ opacity: 1; transform: translateY(0); }
+
+.hero__meta{
+  position: absolute; right: var(--gutter); bottom: var(--space-xl);
+  display: none;
+  writing-mode: vertical-rl;
+  color: var(--color-stone-dim);
+  opacity: 0; transition: opacity var(--dur-med) var(--ease-soft) 0.6s;
+}
+.is-loaded .hero__meta{ opacity: 1; }
+
+.scroll-cue{
+  position: absolute; left: var(--gutter); bottom: var(--space-lg);
+  display: flex; align-items: center; gap: 0.75em;
+  color: var(--color-stone-dim);
+  opacity: 0; transition: opacity var(--dur-med) var(--ease-soft) 0.9s;
+}
+.is-loaded .scroll-cue{ opacity: 1; }
+.scroll-cue__line{
+  width: 1px; height: 36px; background: var(--color-line);
+  position: relative; overflow: hidden;
+}
+.scroll-cue__line::after{
+  content: ''; position: absolute; left: 0; top: -100%;
+  width: 100%; height: 100%; background: var(--color-bronze-bright);
+  animation: scrollCue 2.2s var(--ease-soft) infinite;
+}
+
+@media (min-width: 900px){
+  .hero__meta{ display: flex; }
+}
+
+/* ---------------------------- Section shell ---------------------------- */
+.section{ position: relative; padding-block: var(--space-2xl); }
+.section--tight{ padding-block: var(--space-xl); }
+.section--light{ background: var(--color-ivory); color: var(--color-ink); }
+.section-head{ margin-bottom: var(--space-lg); }
+.section-head__row{
+  display: flex; align-items: baseline; gap: var(--space-md);
+  margin-bottom: var(--space-sm);
+}
+.rule-line{ flex: 1; height: 1px; background: var(--color-line); }
+.section--light .rule-line{ background: var(--color-line-light); }
+
+/* ---------------------------- Intro (01) ---------------------------- */
+.intro{
+  display: grid; gap: var(--space-lg);
+  grid-template-columns: 1fr;
+}
+.intro__text{ max-width: 46ch; }
+.intro__figure{
+  position: relative;
+  aspect-ratio: 4/5;
+  overflow: hidden;
+}
+.intro__figure img{
+  width: 100%; height: 112%; object-fit: cover;
+  will-change: transform;
+}
+@media (min-width: 960px){
+  .intro{
+    grid-template-columns: 1fr 1.1fr;
+    align-items: center;
+    gap: var(--space-2xl);
+  }
+  .intro__col--text{ order: 1; }
+  .intro__col--figure{ order: 2; margin-top: -3rem; }
+}
+
+/* ---------------------------- Signature dish ---------------------------- */
+.signature{
+  position: relative;
+  min-height: 92svh;
+  display: flex; align-items: flex-end;
+}
+.signature__media{ position: absolute; inset: 0; overflow: hidden; }
+.signature__media img{
+  width: 100%; height: 100%; object-fit: cover;
+  transform: scale(1.12);
+  transition: transform 1.4s var(--ease-soft);
+}
+.signature__media::after{
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(0deg, rgba(20,17,14,0.92) 5%, rgba(20,17,14,0.15) 55%, rgba(20,17,14,0.55) 100%);
+}
+.signature__body{
+  position: relative;
+  width: 100%;
+  padding: var(--space-xl) var(--gutter) var(--space-lg);
+  display: flex; flex-direction: column; gap: var(--space-md);
+}
+.signature__float{
+  display: flex; flex-wrap: wrap; gap: var(--space-md) var(--space-xl);
+  align-items: flex-end; justify-content: space-between;
+}
+.signature__price{
+  font-family: var(--font-mono);
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  color: var(--color-bronze-bright);
+}
+
+/* ---------------------------- Menu ---------------------------- */
+.menu-section__tabs{
+  display: flex; flex-wrap: wrap; gap: var(--space-md);
+  border-bottom: 1px solid var(--color-line);
+  padding-bottom: var(--space-sm);
+  margin-bottom: var(--space-lg);
+}
+.menu-tab{
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-stone-dim);
+  padding-block: 0.4em;
+  position: relative;
+}
+.menu-tab::after{
+  content: ''; position: absolute; left: 0; bottom: -1px; height: 1px;
+  width: 0; background: var(--color-bronze-bright);
+  transition: width var(--dur-fast) var(--ease-soft);
+}
+.menu-tab[aria-selected="true"]{ color: var(--color-ivory); }
+.menu-tab[aria-selected="true"]::after{ width: 100%; }
+
+.menu-list{
+  display: grid; gap: var(--space-lg) var(--space-xl);
+}
+.menu-item{
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-sm) var(--space-md);
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--color-line);
+  transition: transform var(--dur-fast) var(--ease-soft);
+}
+.menu-item:hover{ transform: translateX(6px); }
+.menu-item__name{ font-family: var(--font-display); font-size: clamp(1.15rem,2vw,1.5rem); }
+.menu-item__desc{ grid-column: 1; color: var(--color-stone-dim); font-size: 0.92rem; margin-top: 0.35em; max-width: 42ch; }
+.menu-item__price{
+  font-family: var(--font-mono); color: var(--color-bronze);
+  font-size: 0.95rem; align-self: start;
+}
+@media (min-width: 800px){
+  .menu-list{ grid-template-columns: 1fr 1fr; }
+}
+
+/* ---------------------------- Space (horizontal gallery) ---------------------------- */
+.space-scroller{
+  display: flex; gap: var(--space-md);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: var(--space-sm);
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-bronze) transparent;
+}
+.space-scroller__item{
+  flex: 0 0 78%; scroll-snap-align: start;
+  aspect-ratio: 3/4; overflow: hidden; position: relative;
+}
+.space-scroller__item img{ width: 100%; height: 100%; object-fit: cover; }
+.space-details{
+  display: flex; flex-wrap: wrap; gap: var(--space-md) var(--space-xl);
+  margin-top: var(--space-lg);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--color-line);
+}
+@media (min-width: 700px){
+  .space-scroller__item{ flex-basis: 42%; }
+}
+@media (min-width: 1100px){
+  .space-scroller__item{ flex-basis: 30%; }
+}
+
+/* ---------------------------- Testimonials ---------------------------- */
+.testimonials__head{
+  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+.rating{ display: flex; align-items: baseline; gap: var(--space-2xs); }
+.rating__stars{ color: var(--color-bronze-bright); letter-spacing: 0.15em; }
+.rating__score{ font-family: var(--font-display); font-size: 1.4rem; }
+.rating__count{ display: block; color: var(--color-stone-dim); font-size: 0.85rem; margin-top: 0.25em; }
+
+.testi-grid{
+  display: grid; gap: var(--space-md);
+  grid-template-columns: 1fr;
+}
+@media (min-width: 760px){
+  .testi-grid{ grid-template-columns: repeat(2,1fr); }
+}
+@media (min-width: 1150px){
+  .testi-grid{ grid-template-columns: repeat(4,1fr); }
+}
+
+/* ---------------------------- Chef ---------------------------- */
+.chef{
+  display: grid; gap: var(--space-lg);
+  grid-template-columns: 1fr;
+  align-items: center;
+}
+.chef__figure{ position: relative; aspect-ratio: 3/4; overflow: hidden; max-width: 420px; }
+.chef__figure img{ width: 100%; height: 100%; object-fit: cover; }
+.chef__sig{ width: 150px; height: auto; margin-top: var(--space-md); color: var(--color-bronze); }
+@media (min-width: 900px){
+  .chef{ grid-template-columns: 0.85fr 1.15fr; gap: var(--space-2xl); }
+}
+
+/* ---------------------------- Gallery ---------------------------- */
+.gallery-grid{
+  display: grid; gap: var(--space-2xs);
+  grid-template-columns: repeat(2, 1fr);
+}
+.gallery-grid__item{
+  position: relative; overflow: hidden; cursor: pointer;
+  background: var(--color-charcoal-2);
+}
+.gallery-grid__item img{
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform var(--dur-med) var(--ease-soft);
+}
+.gallery-grid__item:hover img{ transform: scale(1.045); }
+.gallery-grid__overlay{
+  position: absolute; inset: 0;
+  display: flex; align-items: flex-end; padding: var(--space-sm);
+  background: linear-gradient(0deg, rgba(20,17,14,0.75), rgba(20,17,14,0) 55%);
+  opacity: 0; transition: opacity var(--dur-fast) var(--ease-soft);
+}
+.gallery-grid__item:hover .gallery-grid__overlay,
+.gallery-grid__item:focus-visible .gallery-grid__overlay{ opacity: 1; }
+.gallery-grid__item--tall{ grid-row: span 2; }
+@media (min-width: 640px){
+  .gallery-grid{ grid-template-columns: repeat(4, 1fr); }
+}
+
+/* Lightbox */
+.lightbox{
+  position: fixed; inset: 0; z-index: 250;
+  background: rgba(10,8,6,0.94);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; visibility: hidden;
+  transition: opacity var(--dur-fast) var(--ease-soft), visibility var(--dur-fast) var(--ease-soft);
+  padding: var(--space-md);
+}
+.lightbox.is-open{ opacity: 1; visibility: visible; }
+.lightbox__frame{
+  position: relative; max-width: 1100px; width: 100%;
+  transform: scale(0.96); transition: transform var(--dur-fast) var(--ease-premium);
+}
+.lightbox.is-open .lightbox__frame{ transform: scale(1); }
+.lightbox__frame img{ width: 100%; max-height: 78vh; object-fit: contain; margin-inline: auto; }
+.lightbox__caption{ text-align: center; margin-top: var(--space-sm); color: var(--color-stone); }
+.lightbox__close{ position: absolute; top: -50px; right: 0; font-size: 0.85rem; letter-spacing: var(--tracking-wide); text-transform: uppercase; }
+.lightbox__nav{
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--color-line); border-radius: 50%;
+  color: var(--color-ivory);
+}
+.lightbox__nav--prev{ left: -10px; }
+.lightbox__nav--next{ right: -10px; }
+@media (min-width: 900px){
+  .lightbox__nav--prev{ left: -60px; }
+  .lightbox__nav--next{ right: -60px; }
+}
+
+/* ---------------------------- Occasions ---------------------------- */
+.occasions-grid{
+  display: grid; gap: var(--space-sm);
+  grid-template-columns: 1fr;
+}
+@media (min-width: 700px){
+  .occasions-grid{ grid-template-columns: repeat(2,1fr); }
+}
+.occasion-card{
+  position: relative; aspect-ratio: 4/5; overflow: hidden;
+}
+.occasion-card img{
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform var(--dur-med) var(--ease-soft);
+}
+.occasion-card:hover img{ transform: scale(1.06); }
+.occasion-card::after{
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(0deg, rgba(20,17,14,0.88) 10%, rgba(20,17,14,0.15) 60%);
+}
+.occasion-card__body{
+  position: absolute; left: 0; right: 0; bottom: 0; padding: var(--space-md);
+  z-index: 1;
+}
+
+/* ---------------------------- Reservation CTA ---------------------------- */
+.cta-section{
+  position: relative;
+  padding-block: var(--space-2xl);
+  text-align: center;
+  overflow: hidden;
+}
+.cta-section__media{ position: absolute; inset: 0; z-index: -2; }
+.cta-section__media img{ width: 100%; height: 100%; object-fit: cover; filter: saturate(0.85) brightness(0.55); }
+.cta-section__media::after{ content:''; position:absolute; inset:0; background: radial-gradient(ellipse at 50% 30%, rgba(20,17,14,0.2), rgba(20,17,14,0.94) 72%); }
+.cta-section__inner{ max-width: 640px; margin-inline: auto; }
+.cta-section__actions{ display: flex; flex-wrap: wrap; gap: var(--space-sm); justify-content: center; margin-top: var(--space-lg); }
+
+/* ---------------------------- Reservation form ---------------------------- */
+.reserve-panel{
+  max-width: 720px; margin-inline: auto;
+  margin-top: var(--space-xl);
+  background: var(--color-charcoal-2);
+  border: 1px solid var(--color-line);
+  padding: var(--space-lg);
+  text-align: left;
+  position: relative;
+}
+.reserve-form__grid{
+  display: grid; gap: var(--space-md);
+  grid-template-columns: 1fr;
+}
+@media (min-width: 620px){
+  .reserve-form__grid{ grid-template-columns: repeat(2,1fr); }
+  .reserve-form__grid .field--full{ grid-column: 1 / -1; }
+}
+.field label{ display: block; margin-bottom: 0.55em; }
+.field input, .field select{
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--color-line);
+  padding-block: 0.6em;
+  font-size: 1rem;
+  color: var(--color-ivory);
+  transition: border-color var(--dur-fast) var(--ease-soft);
+}
+.field select option{ background: var(--color-charcoal-2); color: var(--color-ivory); }
+.field input:focus, .field select:focus{ border-color: var(--color-bronze-bright); outline: none; }
+.field input::placeholder{ color: var(--color-stone-dim); }
+.reserve-form__submit{ margin-top: var(--space-lg); display: flex; justify-content: flex-end; }
+
+.reserve-success{
+  text-align: center; padding: var(--space-md) 0;
+}
+.reserve-success__check{
+  width: 56px; height: 56px; margin: 0 auto var(--space-sm);
+}
+.reserve-success__check circle{
+  fill: none; stroke: var(--color-bronze-bright); stroke-width: 1.4;
+  stroke-dasharray: 151; stroke-dashoffset: 151;
+  animation: drawCircle 0.8s var(--ease-soft) forwards;
+}
+.reserve-success__check path{
+  fill: none; stroke: var(--color-bronze-bright); stroke-width: 2;
+  stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 30; stroke-dashoffset: 30;
+  animation: drawCheck 0.5s var(--ease-soft) forwards 0.7s;
+}
+
+/* ---------------------------- Footer ---------------------------- */
+.footer{
+  background: var(--color-charcoal-2);
+  padding-top: var(--space-2xl);
+  border-top: 1px solid var(--color-line);
+}
+.footer__top{
+  display: grid; gap: var(--space-lg);
+  grid-template-columns: 1fr;
+  padding-bottom: var(--space-xl);
+}
+.footer__brand-mark{ display: flex; align-items: center; gap: 0.65em; margin-bottom: var(--space-md); }
+.footer__brand-mark svg{ width: 30px; height: 30px; }
+.footer__cols{ display: grid; gap: var(--space-lg); grid-template-columns: repeat(2,1fr); }
+.footer__col h3{ margin-bottom: var(--space-sm); }
+.footer__col ul{ display: grid; gap: 0.6em; }
+.footer__col a{ color: var(--color-stone); transition: color var(--dur-fast); }
+.footer__col a:hover{ color: var(--color-bronze-bright); }
+.newsletter-form{ display: flex; border-bottom: 1px solid var(--color-line); margin-top: var(--space-sm); max-width: 360px; }
+.newsletter-form input{
+  flex: 1; background: transparent; border: none; padding-block: 0.7em;
+  color: var(--color-ivory);
+}
+.newsletter-form input::placeholder{ color: var(--color-stone-dim); }
+.footer__bottom{
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-sm);
+  padding-block: var(--space-md);
+  border-top: 1px solid var(--color-line);
+  color: var(--color-stone-dim); font-size: 0.82rem;
+}
+@media (min-width: 900px){
+  .footer__top{ grid-template-columns: 1.2fr 2fr; gap: var(--space-2xl); }
+  .footer__cols{ grid-template-columns: repeat(4,1fr); }
+}
+
+
+/* ==========================================================================
+   EMBER & IVY — Components
+   ========================================================================== */
+
+/* ---------------------------- Buttons ---------------------------- */
+.btn{
+  position: relative;
+  display: inline-flex; align-items: center; gap: 0.6em;
+  padding: 0.95em 1.9em;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  transition: transform var(--dur-fast) var(--ease-soft),
+              background-color var(--dur-fast) var(--ease-soft),
+              border-color var(--dur-fast) var(--ease-soft),
+              color var(--dur-fast) var(--ease-soft);
+  will-change: transform;
+}
+.btn svg{ width: 14px; height: 14px; transition: transform var(--dur-fast) var(--ease-soft); }
+.btn:hover svg{ transform: translateX(4px); }
+
+.btn--primary{
+  background: var(--color-bronze);
+  color: var(--color-charcoal);
+}
+.btn--primary:hover{ background: var(--color-bronze-bright); }
+
+.btn--ghost{
+  border-color: var(--color-line);
+  color: var(--color-ivory);
+}
+.btn--ghost:hover{ border-color: var(--color-bronze-bright); color: var(--color-bronze-bright); }
+
+.btn--ghost-dark{
+  border-color: var(--color-line-light);
+  color: var(--color-ink);
+}
+.btn--ghost-dark:hover{ border-color: var(--color-ember); color: var(--color-ember); }
+
+.btn--glow{
+  box-shadow: 0 0 0 0 rgba(173,138,92,0.0);
+  animation: emberGlow 3.6s ease-in-out infinite;
+}
+
+.btn--block{ width: 100%; justify-content: center; }
+
+/* ---------------------------- Testimonial card ---------------------------- */
+.testi-card{
+  padding: var(--space-md);
+  border: 1px solid var(--color-line);
+  display: flex; flex-direction: column; gap: var(--space-md);
+  background: var(--color-charcoal-2);
+}
+.testi-card__quote{ font-family: var(--font-display); font-style: italic; font-size: 1.05rem; line-height: 1.5; }
+.testi-card__meta{ display: flex; align-items: center; justify-content: space-between; color: var(--color-stone-dim); font-size: 0.85rem; }
+.testi-card__stars{ color: var(--color-bronze-bright); letter-spacing: 0.12em; }
+
+/* ---------------------------- Custom cursor ---------------------------- */
+.cursor{
+  position: fixed; top: 0; left: 0;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--color-ivory);
+  pointer-events: none;
+  z-index: 400;
+  transform: translate(-50%,-50%);
+  transition: width 0.35s var(--ease-soft), height 0.35s var(--ease-soft),
+              background-color 0.35s var(--ease-soft), border-color 0.35s var(--ease-soft);
+  mix-blend-mode: difference;
+  display: none;
+}
+.cursor--ready{ display: block; }
+.cursor::after{
+  content: attr(data-label);
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0;
+  white-space: nowrap;
+  color: var(--color-charcoal);
+  transition: opacity 0.25s var(--ease-soft);
+}
+.cursor.is-expanded{
+  width: 74px; height: 74px;
+  background: var(--color-ivory);
+}
+.cursor.is-expanded::after{ opacity: 1; }
+
+/* ---------------------------- Misc detail chips ---------------------------- */
+.chip-row{ display: flex; flex-wrap: wrap; gap: var(--space-md) var(--space-xl); }
+.chip{ display: flex; flex-direction: column; gap: 0.3em; }
+.chip .label{ color: var(--color-stone-dim); }
+
+/* ---------------------------- Menu panels ---------------------------- */
+.menu-panel{
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity var(--dur-fast) var(--ease-soft), transform var(--dur-fast) var(--ease-soft);
+}
+.menu-panel.is-active{ opacity: 1; transform: translateY(0); }
+
+/* ---------------------------- Element resets used as components ---------------------------- */
+blockquote.testi-card{ margin: 0; }
+
+.gallery-grid__item{
+  border: none; padding: 0; margin: 0;
+  aspect-ratio: 1/1;
+  width: 100%;
+  text-align: left;
+}
+.gallery-grid__item--tall{ aspect-ratio: 1/1.6; }
+
+button:disabled{ opacity: 0.6; cursor: default; }
+
+.occasion-card{ display: block; }
+
+/* ---------------------------- Reveal targets base state ---------------------------- */
+[data-reveal]{
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 1s var(--ease-premium), transform 1s var(--ease-premium);
+}
+[data-reveal].is-visible{ opacity: 1; transform: translateY(0); }
+[data-reveal="scale"]{ transform: scale(1.04); }
+[data-reveal="scale"].is-visible{ transform: scale(1); }
+[data-reveal="fade"]{ transform: none; }
+
+@media (prefers-reduced-motion: reduce){
+  [data-reveal]{ opacity: 1; transform: none; transition: none; }
+  .hero__headline .line span{ transform: none; }
+  .cursor{ display: none !important; }
+}
+
+
+/* ==========================================================================
+   EMBER & IVY — Animations
+   ========================================================================== */
+
+@keyframes loaderMark{
+  0%{ opacity: 0; transform: scale(0.85); }
+  40%{ opacity: 1; transform: scale(1); }
+  100%{ opacity: 1; transform: scale(1); }
+}
+
+@keyframes scrollCue{
+  0%{ top: -100%; }
+  60%{ top: 100%; }
+  100%{ top: 100%; }
+}
+
+@keyframes emberGlow{
+  0%, 100%{ box-shadow: 0 0 0 0 rgba(173,138,92,0.0), 0 0 22px 0 rgba(173,138,92,0.0); }
+  50%{ box-shadow: 0 0 0 1px rgba(201,165,110,0.35), 0 0 26px 4px rgba(173,138,92,0.22); }
+}
+
+@keyframes drawCircle{
+  to{ stroke-dashoffset: 0; }
+}
+@keyframes drawCheck{
+  to{ stroke-dashoffset: 0; }
+}
+
+@keyframes fadeIn{
+  from{ opacity: 0; } to{ opacity: 1; }
+}
+
+.fade-in{ animation: fadeIn var(--dur-med) var(--ease-soft) both; }
+
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ============================== LOADER ============================== -->
+<div class="loader" aria-hidden="true">
+  <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M16 6c3 4-1 5-1 9a4 4 0 108 0c0-3-2-4-2-7 4 2 6 6 6 10a11 11 0 11-22 0c0-5 3-9 11-12z" stroke="#AD8A5C" stroke-width="1.1"/>
+  </svg>
+</div>
+
+<!-- ============================== NAV ============================== -->
+<header class="nav" data-nav>
+  <a class="nav__brand" href="#top" aria-label="EMBER & IVY — home">
+    <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M16 6c3 4-1 5-1 9a4 4 0 108 0c0-3-2-4-2-7 4 2 6 6 6 10a11 11 0 11-22 0c0-5 3-9 11-12z" stroke="#AD8A5C" stroke-width="1.1"/>
+    </svg>
+    EMBER &amp; IVY
+  </a>
+
+  <nav class="nav__links" aria-label="Primary">
+    <a class="nav__link" href="#menu">Menu</a>
+    <a class="nav__link" href="#story">Our Story</a>
+    <a class="nav__link" href="#experience">Experience</a>
+    <a class="nav__link" href="#gallery">Gallery</a>
+    <a class="nav__link" href="#contact">Contact</a>
+  </nav>
+
+  <div class="nav__actions">
+    <a class="btn btn--ghost" href="#reserve" data-magnetic data-cursor="reserve">Reserve</a>
+    <button class="nav__toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ============================== MOBILE MENU ============================== -->
+<div class="mobile-menu" id="mobile-menu">
+  <nav class="mobile-menu__links" aria-label="Mobile">
+    <a href="#menu">Menu</a>
+    <a href="#story">Our Story</a>
+    <a href="#experience">Experience</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="mobile-menu__foot">
+    <span class="label">Soho · London</span>
+    <a class="label" href="tel:+442071234567">020 7123 4567</a>
+  </div>
+</div>
+
+<div id="top"></div>
+
+<main id="main">
+
+<!-- ============================== HERO ============================== -->
+<section class="hero" aria-label="Introduction">
+  <div class="hero__media">
+    <img
+      src="https://images.unsplash.com/photo-1578474846511-04ba529f0b88?q=80&w=2200&auto=format&fit=crop"
+      alt="Candlelit dining room at Ember & Ivy, empty tables set for evening service"
+      fetchpriority="high">
+  </div>
+
+  <div class="hero__eyebrow">
+    <span class="rule" aria-hidden="true"></span>
+    <span class="eyebrow">Ember &amp; Ivy · Modern British Dining · London</span>
+  </div>
+
+  <h1 class="display-1 hero__headline">
+    <span class="line"><span>AN EVENING</span></span>
+    <span class="line"><span>WORTH REMEMBERING.</span></span>
+  </h1>
+
+  <p class="body-lg hero__sub">Contemporary British cuisine, seasonal ingredients and an intimate atmosphere in the heart of London.</p>
+
+  <div class="hero__actions">
+    <a class="btn btn--primary btn--glow" href="#reserve" data-magnetic data-cursor="reserve">Reserve a Table</a>
+    <a class="btn btn--ghost" href="#menu" data-magnetic>Explore the Menu</a>
+  </div>
+
+  <span class="hero__meta label">Soho · London</span>
+
+  <div class="scroll-cue" aria-hidden="true">
+    <span class="scroll-cue__line"></span>
+    <span class="label">Scroll</span>
+  </div>
+</section>
+
+<!-- ============================== 01 INTRODUCTION ============================== -->
+<section class="section" id="story" aria-labelledby="intro-heading">
+  <div class="container intro">
+    <div class="intro__col intro__col--text">
+      <div class="section-head" data-reveal>
+        <div class="section-head__row">
+          <span class="eyebrow">01 / The Experience</span>
+          <span class="rule-line" aria-hidden="true"></span>
+        </div>
+      </div>
+      <h2 class="display-2 intro__text" id="intro-heading" data-reveal data-reveal-delay="80">Not just dinner.<br>An experience.</h2>
+      <p class="body-lg intro__text" style="margin-top:2rem;color:var(--color-stone)" data-reveal data-reveal-delay="160">
+        Ember &amp; Ivy brings together modern British cooking, seasonal produce and the energy of London in a space designed for long evenings and memorable conversations.
+      </p>
+    </div>
+    <div class="intro__col intro__col--figure">
+      <figure class="intro__figure" data-reveal="scale">
+        <img data-parallax="22" src="https://images.unsplash.com/photo-1602232037779-30b01ac3c457?q=80&w=1400&auto=format&fit=crop" alt="Warm wooden dining table and chairs inside the Ember & Ivy dining room" loading="lazy">
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== SIGNATURE DISH ============================== -->
+<section class="signature" aria-labelledby="signature-heading">
+  <div class="signature__media">
+    <img data-parallax="14" src="https://images.unsplash.com/photo-1663530761401-15eefb544889?q=80&w=2200&auto=format&fit=crop" alt="Chef finishing a charred lobster dish with sauce, close editorial detail" loading="lazy">
+  </div>
+  <div class="container signature__body">
+    <span class="eyebrow" data-reveal>02 / Signature Dish</span>
+    <div class="signature__float">
+      <h2 class="display-2" id="signature-heading" data-reveal data-reveal-delay="100">Charred Cornish<br>Lobster</h2>
+      <div data-reveal data-reveal-delay="200">
+        <p class="body-md" style="max-width:34ch;color:var(--color-stone)">Fire-roasted lobster, cultured butter, smoked leek and coastal herbs.</p>
+        <span class="signature__price">£34</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== MENU ============================== -->
+<section class="section" id="menu" aria-labelledby="menu-heading">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <div class="section-head__row">
+        <span class="eyebrow">03 / The Menu</span>
+        <span class="rule-line" aria-hidden="true"></span>
+      </div>
+      <h2 class="display-2" id="menu-heading">Seasonal &amp;<br>Considered.</h2>
+    </div>
+
+    <div class="menu-section" data-reveal data-reveal-delay="100">
+      <div class="menu-section__tabs" role="tablist" aria-label="Menu categories">
+        <button class="menu-tab" role="tab" aria-selected="true" id="tab-starters" data-target="panel-starters" tabindex="0">Starters</button>
+        <button class="menu-tab" role="tab" aria-selected="false" id="tab-mains" data-target="panel-mains" tabindex="-1">Mains</button>
+        <button class="menu-tab" role="tab" aria-selected="false" id="tab-desserts" data-target="panel-desserts" tabindex="-1">Desserts</button>
+        <button class="menu-tab" role="tab" aria-selected="false" id="tab-drinks" data-target="panel-drinks" tabindex="-1">Drinks</button>
+      </div>
+
+      <div class="menu-panel is-active" id="panel-starters" role="tabpanel" aria-labelledby="tab-starters">
+        <div class="menu-list">
+          <div class="menu-item">
+            <span class="menu-item__name">Beef Tartare</span>
+            <span class="menu-item__price">£16</span>
+            <span class="menu-item__desc">Smoked egg yolk, capers, sourdough</span>
+          </div>
+          <div class="menu-item">
+            <span class="menu-item__name">Cornish Scallops</span>
+            <span class="menu-item__price">£19</span>
+            <span class="menu-item__desc">Cauliflower, brown butter, hazelnut</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-panel" id="panel-mains" role="tabpanel" aria-labelledby="tab-mains" hidden>
+        <div class="menu-list">
+          <div class="menu-item">
+            <span class="menu-item__name">Roasted Duck Breast</span>
+            <span class="menu-item__price">£32</span>
+            <span class="menu-item__desc">Blackberry, parsnip, red wine jus</span>
+          </div>
+          <div class="menu-item">
+            <span class="menu-item__name">Cornish Lobster</span>
+            <span class="menu-item__price">£34</span>
+            <span class="menu-item__desc">Charred leek, cultured butter, coastal herbs</span>
+          </div>
+          <div class="menu-item">
+            <span class="menu-item__name">Dry-Aged Ribeye</span>
+            <span class="menu-item__price">£42</span>
+            <span class="menu-item__desc">Chips, smoked bone marrow butter</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-panel" id="panel-desserts" role="tabpanel" aria-labelledby="tab-desserts" hidden>
+        <div class="menu-list">
+          <div class="menu-item">
+            <span class="menu-item__name">Dark Chocolate Delice</span>
+            <span class="menu-item__price">£13</span>
+            <span class="menu-item__desc">Sea salt, olive oil, crème fraîche</span>
+          </div>
+          <div class="menu-item">
+            <span class="menu-item__name">Vanilla Panna Cotta</span>
+            <span class="menu-item__price">£12</span>
+            <span class="menu-item__desc">Rhubarb, pistachio</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-panel" id="panel-drinks" role="tabpanel" aria-labelledby="tab-drinks" hidden>
+        <div class="menu-list">
+          <div class="menu-item">
+            <span class="menu-item__name">The Ivy Sour</span>
+            <span class="menu-item__price">£14</span>
+            <span class="menu-item__desc">Bourbon, fig leaf, lemon, egg white</span>
+          </div>
+          <div class="menu-item">
+            <span class="menu-item__name">Smoked Negroni</span>
+            <span class="menu-item__price">£15</span>
+            <span class="menu-item__desc">Gin, Campari, sweet vermouth, applewood</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== THE SPACE ============================== -->
+<section class="section section--tight" aria-labelledby="space-heading">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <div class="section-head__row">
+        <span class="eyebrow">04 / The Space</span>
+        <span class="rule-line" aria-hidden="true"></span>
+      </div>
+      <h2 class="display-2" id="space-heading">Designed for<br>long evenings.</h2>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="space-scroller" data-reveal role="region" aria-label="Interior photography, scroll horizontally">
+      <figure class="space-scroller__item">
+        <img src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?q=80&w=1200&auto=format&fit=crop" alt="Dining room seating with warm wood tones" loading="lazy">
+      </figure>
+      <figure class="space-scroller__item">
+        <img src="https://images.unsplash.com/photo-1574966739987-65e38db0f7ce?q=80&w=1200&auto=format&fit=crop" alt="Wine glasses catching low evening light on a set table" loading="lazy">
+      </figure>
+      <figure class="space-scroller__item">
+        <img src="https://images.unsplash.com/photo-1579027989536-b7b1f875659b?q=80&w=1200&auto=format&fit=crop" alt="Ambient hanging lights in the dining room" loading="lazy">
+      </figure>
+    </div>
+
+    <div class="chip-row space-details" data-reveal data-reveal-delay="120">
+      <div class="chip"><span class="label">Location</span><span class="body-md">Soho, London</span></div>
+      <div class="chip"><span class="label">Address</span><span class="body-md">120 Covent Garden</span></div>
+      <div class="chip"><span class="label">Established</span><span class="body-md">2026</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== SOCIAL PROOF ============================== -->
+<section class="section section--tight" aria-labelledby="testimonials-heading">
+  <div class="container">
+    <div class="testimonials__head">
+      <h2 class="display-3" id="testimonials-heading" data-reveal>What our guests say.</h2>
+      <div class="rating" data-reveal data-reveal-delay="100">
+        <span class="rating__stars" aria-hidden="true">★★★★★</span>
+        <span class="rating__score">4.9</span>
+        <span class="body-md" style="color:var(--color-stone-dim)">/ 5</span>
+      </div>
+    </div>
+    <span class="rating__count" data-reveal data-reveal-delay="140">Based on 1,200+ guest experiences</span>
+
+    <div class="testi-grid" style="margin-top:2.5rem">
+      <blockquote class="testi-card" data-reveal data-reveal-delay="80">
+        <p class="testi-card__quote">"Every detail felt considered. The food, the atmosphere, the service — exceptional."</p>
+        <footer class="testi-card__meta"><span>— Sophie M.</span><span class="testi-card__stars" aria-hidden="true">★★★★★</span></footer>
+      </blockquote>
+      <blockquote class="testi-card" data-reveal data-reveal-delay="160">
+        <p class="testi-card__quote">"Exactly the kind of restaurant London does best."</p>
+        <footer class="testi-card__meta"><span>— James R.</span><span class="testi-card__stars" aria-hidden="true">★★★★★</span></footer>
+      </blockquote>
+      <blockquote class="testi-card" data-reveal data-reveal-delay="240">
+        <p class="testi-card__quote">"A menu that respects the season and a room that makes you slow down."</p>
+        <footer class="testi-card__meta"><span>— Priya K.</span><span class="testi-card__stars" aria-hidden="true">★★★★★</span></footer>
+      </blockquote>
+      <blockquote class="testi-card" data-reveal data-reveal-delay="320">
+        <p class="testi-card__quote">"Booked for a birthday, already planning the next visit."</p>
+        <footer class="testi-card__meta"><span>— Daniel O.</span><span class="testi-card__stars" aria-hidden="true">★★★★★</span></footer>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== CHEF ============================== -->
+<section class="section" aria-labelledby="chef-heading">
+  <div class="container chef">
+    <figure class="chef__figure" data-reveal="scale">
+      <img src="https://images.unsplash.com/photo-1583394293214-28ded15ee548?q=80&w=1000&auto=format&fit=crop" alt="Portrait of Matthew Hayes, Executive Chef at Ember & Ivy" loading="lazy">
+    </figure>
+    <div>
+      <span class="eyebrow" data-reveal>05 / The Chef</span>
+      <h2 class="display-2" id="chef-heading" data-reveal data-reveal-delay="100" style="margin-top:0.75rem">Matthew Hayes</h2>
+      <span class="label" style="color:var(--color-stone-dim)" data-reveal data-reveal-delay="150">Executive Chef</span>
+      <p class="body-lg" style="margin-top:1.5rem;max-width:46ch;color:var(--color-stone)" data-reveal data-reveal-delay="200">
+        Matthew Hayes approaches British cuisine with a simple philosophy: respect exceptional ingredients, keep the technique precise and let the season lead.
+      </p>
+      <svg class="chef__sig" data-reveal data-reveal-delay="260" viewBox="0 0 200 70" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M6 46c8-24 18-30 24-18 4 9-4 22-12 20-6-2-2-14 8-16 14-3 20 8 32 8 10 0 14-10 22-10 6 0 8 8 16 8 10 0 12-14 22-14 8 0 8 10 16 10 8 0 14-10 22-10" stroke="#AD8A5C" stroke-width="1.3" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== GALLERY ============================== -->
+<section class="section section--tight" id="gallery" aria-labelledby="gallery-heading">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <div class="section-head__row">
+        <span class="eyebrow">06 / Gallery</span>
+        <span class="rule-line" aria-hidden="true"></span>
+      </div>
+      <h2 class="display-2" id="gallery-heading">Moments from<br>the room.</h2>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="gallery-grid" data-reveal>
+      <button class="gallery-grid__item gallery-grid__item--tall" data-gallery-item data-cursor="view"
+        data-full="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=85&w=1800&auto=format&fit=crop"
+        data-alt="Plated dish, professional food photography" data-caption="Seasonal plate, autumn menu">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=700&auto=format&fit=crop" alt="Plated dish, professional food photography" loading="lazy">
+        <span class="gallery-grid__overlay label">Food</span>
+      </button>
+
+      <button class="gallery-grid__item" data-gallery-item data-cursor="view"
+        data-full="https://images.unsplash.com/photo-1609951651556-5334e2706168?q=85&w=1800&auto=format&fit=crop"
+        data-alt="Craft cocktail with lime and rosemary garnish" data-caption="The Ivy Sour, at the bar">
+        <img src="https://images.unsplash.com/photo-1609951651556-5334e2706168?q=80&w=700&auto=format&fit=crop" alt="Craft cocktail with lime and rosemary garnish" loading="lazy">
+        <span class="gallery-grid__overlay label">Cocktails</span>
+      </button>
+
+      <button class="gallery-grid__item" data-gallery-item data-cursor="view"
+        data-full="https://images.unsplash.com/photo-1560053608-13721e0d69e8?q=85&w=1800&auto=format&fit=crop"
+        data-alt="Close detail of restaurant interior finishes" data-caption="Interior detail, main dining room">
+        <img src="https://images.unsplash.com/photo-1560053608-13721e0d69e8?q=80&w=700&auto=format&fit=crop" alt="Close detail of restaurant interior finishes" loading="lazy">
+        <span class="gallery-grid__overlay label">Interior</span>
+      </button>
+
+      <button class="gallery-grid__item gallery-grid__item--tall" data-gallery-item data-cursor="view"
+        data-full="https://images.unsplash.com/photo-1590846406792-0adc7f938f1d?q=85&w=1800&auto=format&fit=crop"
+        data-alt="Guests seated together in the dining room" data-caption="An evening at Ember & Ivy">
+        <img src="https://images.unsplash.com/photo-1590846406792-0adc7f938f1d?q=80&w=700&auto=format&fit=crop" alt="Guests seated together in the dining room" loading="lazy">
+        <span class="gallery-grid__overlay label">Guests</span>
+      </button>
+
+      <button class="gallery-grid__item" data-gallery-item data-cursor="view"
+        data-full="https://images.unsplash.com/photo-1676471926534-d5c9771909fa?q=85&w=1800&auto=format&fit=crop"
+        data-alt="White plate with fish and seasonal vegetables" data-caption="Market fish, seasonal vegetables">
+        <img src="https://images.unsplash.com/photo-1676471926534-d5c9771909fa?q=80&w=700&auto=format&fit=crop" alt="White plate with fish and seasonal vegetables" loading="lazy">
+        <span class="gallery-grid__overlay label">Food</span>
+      </button>
+
+      <button class="gallery-grid__item" data-gallery-item data-cursor="view"
+        data-full="https://images.unsplash.com/photo-1551632436-cbf8dd35adfa?q=85&w=1800&auto=format&fit=crop"
+        data-alt="Guest at a warm-lit dining table" data-caption="Soho, after dark">
+        <img src="https://images.unsplash.com/photo-1551632436-cbf8dd35adfa?q=80&w=700&auto=format&fit=crop" alt="Guest at a warm-lit dining table" loading="lazy">
+        <span class="gallery-grid__overlay label">Atmosphere</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div class="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+  <div class="lightbox__frame">
+    <button class="lightbox__close label">Close ✕</button>
+    <button class="lightbox__nav lightbox__nav--prev" aria-label="Previous image">‹</button>
+    <img class="lightbox__img" src="" alt="">
+    <p class="lightbox__caption label"></p>
+    <button class="lightbox__nav lightbox__nav--next" aria-label="Next image">›</button>
+  </div>
+</div>
+
+<!-- ============================== EXPERIENCE / OCCASIONS ============================== -->
+<section class="section section--tight" id="experience" aria-labelledby="occasions-heading">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <div class="section-head__row">
+        <span class="eyebrow">07 / Occasions</span>
+        <span class="rule-line" aria-hidden="true"></span>
+      </div>
+      <h2 class="display-2" id="occasions-heading">Made for the<br>moment.</h2>
+    </div>
+
+    <div class="occasions-grid">
+      <a class="occasion-card" href="#reserve" data-reveal>
+        <img src="https://images.unsplash.com/photo-1574966739987-65e38db0f7ce?q=80&w=1200&auto=format&fit=crop" alt="Table set for two, candlelight" loading="lazy">
+        <div class="occasion-card__body">
+          <h3 class="display-3">Date Night</h3>
+          <p class="body-md" style="color:var(--color-stone);margin-top:0.5rem">An intimate setting for evenings worth remembering.</p>
+        </div>
+      </a>
+      <a class="occasion-card" href="#reserve" data-reveal data-reveal-delay="100">
+        <img src="https://images.unsplash.com/photo-1560053608-13721e0d69e8?q=80&w=1200&auto=format&fit=crop" alt="Quiet corner table suited to business dining" loading="lazy">
+        <div class="occasion-card__body">
+          <h3 class="display-3">Business Dining</h3>
+          <p class="body-md" style="color:var(--color-stone);margin-top:0.5rem">Private dining and discreet service for important conversations.</p>
+        </div>
+      </a>
+      <a class="occasion-card" href="#reserve" data-reveal data-reveal-delay="200">
+        <img src="https://images.unsplash.com/photo-1609951651556-5334e2706168?q=80&w=1200&auto=format&fit=crop" alt="Celebratory cocktails on the table" loading="lazy">
+        <div class="occasion-card__body">
+          <h3 class="display-3">Celebrations</h3>
+          <p class="body-md" style="color:var(--color-stone);margin-top:0.5rem">Make birthdays, anniversaries and milestones unforgettable.</p>
+        </div>
+      </a>
+      <a class="occasion-card" href="#reserve" data-reveal data-reveal-delay="300">
+        <img src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?q=80&w=1200&auto=format&fit=crop" alt="Private dining room set for a group" loading="lazy">
+        <div class="occasion-card__body">
+          <h3 class="display-3">Private Dining</h3>
+          <p class="body-md" style="color:var(--color-stone);margin-top:0.5rem">Exclusive spaces for private gatherings and special occasions.</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== RESERVATION CTA ============================== -->
+<section class="cta-section" id="reserve" aria-labelledby="cta-heading">
+  <div class="cta-section__media" aria-hidden="true">
+    <img src="https://images.unsplash.com/photo-1578474846511-04ba529f0b88?q=80&w=2000&auto=format&fit=crop" alt="">
+  </div>
+  <div class="container cta-section__inner">
+    <span class="eyebrow" data-reveal>08 / Reserve</span>
+    <h2 class="display-1" id="cta-heading" data-reveal data-reveal-delay="80" style="margin-top:1rem">YOUR TABLE<br>IS WAITING.</h2>
+    <p class="body-lg" style="margin-top:1.5rem;color:var(--color-stone)" data-reveal data-reveal-delay="160">Join us for an evening of exceptional food, thoughtful service and London after dark.</p>
+
+    <div class="cta-section__actions" data-reveal data-reveal-delay="220">
+      <a class="btn btn--primary btn--glow" href="#reservation-form" data-magnetic data-cursor="reserve">Reserve a Table</a>
+      <a class="btn btn--ghost" href="tel:+442071234567" data-magnetic>Call the Restaurant</a>
+    </div>
+
+    <div class="reserve-panel" id="reservation-form" data-reveal data-reveal-delay="280">
+      <h3 class="display-3" style="margin-bottom:1.5rem">Check Availability</h3>
+
+      <form class="reserve-form" novalidate>
+        <div class="reserve-form__grid">
+          <div class="field">
+            <label class="label" for="res-date">Date</label>
+            <input type="date" id="res-date" name="date" required>
+          </div>
+          <div class="field">
+            <label class="label" for="res-time">Time</label>
+            <input type="time" id="res-time" name="time" required>
+          </div>
+          <div class="field">
+            <label class="label" for="res-guests">Guests</label>
+            <select id="res-guests" name="guests" required>
+              <option value="2">2 Guests</option>
+              <option value="3">3 Guests</option>
+              <option value="4">4 Guests</option>
+              <option value="5">5 Guests</option>
+              <option value="6">6+ Guests</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="label" for="res-name">Name</label>
+            <input type="text" id="res-name" name="name" placeholder="Full name" required>
+          </div>
+          <div class="field">
+            <label class="label" for="res-email">Email</label>
+            <input type="email" id="res-email" name="email" placeholder="you@email.com" required>
+          </div>
+          <div class="field">
+            <label class="label" for="res-phone">Phone</label>
+            <input type="tel" id="res-phone" name="phone" placeholder="+44 …" required>
+          </div>
+        </div>
+        <div class="reserve-form__submit">
+          <button class="btn btn--primary" type="submit" data-magnetic>Check Availability</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Success state template (injected by reservation.js) -->
+<template id="reserve-success-template">
+  <div class="reserve-success">
+    <svg class="reserve-success__check" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="30" cy="30" r="24"></circle>
+      <path d="M19 31l7 7 15-16"></path>
+    </svg>
+    <h3 class="display-3">Your evening awaits.</h3>
+    <p class="body-md" style="margin-top:0.75rem;color:var(--color-stone)">Thank you, <span data-success-name>Guest</span>. Your reservation request has been received. We'll confirm by email shortly.</p>
+  </div>
+</template>
+
+</main>
+
+<!-- ============================== FOOTER ============================== -->
+<footer class="footer" id="contact">
+  <div class="container footer__top">
+    <div>
+      <div class="footer__brand-mark">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M16 6c3 4-1 5-1 9a4 4 0 108 0c0-3-2-4-2-7 4 2 6 6 6 10a11 11 0 11-22 0c0-5 3-9 11-12z" stroke="#AD8A5C" stroke-width="1.1"/>
+        </svg>
+        <span class="display-3">EMBER &amp; IVY</span>
+      </div>
+      <p class="label" style="color:var(--color-stone-dim)">Soho, London</p>
+
+      <div style="margin-top:2.5rem">
+        <p class="label">The Table List</p>
+        <p class="body-md" style="color:var(--color-stone-dim);max-width:32ch;margin-top:0.5rem">Seasonal menus, special evenings and stories from Ember &amp; Ivy.</p>
+        <form class="newsletter-form" onsubmit="event.preventDefault(); this.querySelector('input').value='Thank you.'; this.querySelector('input').disabled=true;">
+          <label class="visually-hidden" for="newsletter-email">Email address</label>
+          <input type="email" id="newsletter-email" placeholder="Email address" required>
+          <button class="label" type="submit" aria-label="Subscribe" style="color:var(--color-bronze-bright)">Join →</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="footer__cols">
+      <div class="footer__col">
+        <h3 class="label">Explore</h3>
+        <ul>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#story">Our Story</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#experience">Private Dining</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h3 class="label">Hours</h3>
+        <ul class="body-md" style="color:var(--color-stone)">
+          <li>Mon — Thu<br>17:30 — 23:00</li>
+          <li>Fri — Sat<br>17:30 — 00:00</li>
+          <li>Sunday<br>Closed</li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h3 class="label">Visit</h3>
+        <ul class="body-md" style="color:var(--color-stone)">
+          <li>120 Covent Garden</li>
+          <li>Soho, London</li>
+          <li><a href="tel:+442071234567">020 7123 4567</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h3 class="label">Follow</h3>
+        <ul>
+          <li><a href="#" aria-label="Ember & Ivy on Instagram">Instagram</a></li>
+          <li><a href="#" aria-label="Ember & Ivy on Facebook">Facebook</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="container footer__bottom">
+    <span>© <span data-year>2026</span> Ember &amp; Ivy. All rights reserved.</span>
+    <span>A fictional restaurant, created as a design showcase.</span>
+  </div>
+</footer>
+
+
+
+
+
+
+<script>
+// EMBER & IVY — scroll reveal
+(function(){
+  const targets = document.querySelectorAll('[data-reveal]');
+  if(!targets.length) return;
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduced){
+    targets.forEach(t => t.classList.add('is-visible'));
+    return;
+  }
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        const delay = entry.target.getAttribute('data-reveal-delay');
+        if(delay){ entry.target.style.transitionDelay = delay + 'ms'; }
+        entry.target.classList.add('is-visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.16, rootMargin: '0px 0px -8% 0px' });
+
+  targets.forEach(t => io.observe(t));
+})();
+
+
+// EMBER & IVY — navigation behaviour
+(function(){
+  const nav = document.querySelector('.nav');
+  const toggle = document.querySelector('.nav__toggle');
+  const mobileMenu = document.querySelector('.mobile-menu');
+  const mobileLinks = mobileMenu ? mobileMenu.querySelectorAll('a') : [];
+
+  if(nav){
+    const onScroll = () => {
+      nav.classList.toggle('is-scrolled', window.scrollY > 40);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
+  if(toggle && mobileMenu){
+    const closeMenu = () => {
+      toggle.setAttribute('aria-expanded', 'false');
+      mobileMenu.classList.remove('is-open');
+      document.body.classList.remove('no-scroll');
+    };
+    const openMenu = () => {
+      toggle.setAttribute('aria-expanded', 'true');
+      mobileMenu.classList.add('is-open');
+      document.body.classList.add('no-scroll');
+    };
+    toggle.addEventListener('click', () => {
+      const expanded = toggle.getAttribute('aria-expanded') === 'true';
+      expanded ? closeMenu() : openMenu();
+    });
+    mobileLinks.forEach(link => link.addEventListener('click', closeMenu));
+    window.addEventListener('keydown', (e) => {
+      if(e.key === 'Escape') closeMenu();
+    });
+  }
+})();
+
+
+// EMBER & IVY — menu category switching
+(function(){
+  const tabs = document.querySelectorAll('.menu-tab');
+  const panels = document.querySelectorAll('.menu-panel');
+  if(!tabs.length || !panels.length) return;
+
+  function activate(id, focusTab){
+    tabs.forEach(tab => {
+      const isMatch = tab.dataset.target === id;
+      tab.setAttribute('aria-selected', String(isMatch));
+      tab.tabIndex = isMatch ? 0 : -1;
+    });
+
+    panels.forEach(panel => {
+      if(panel.id === id){
+        panel.hidden = false;
+        requestAnimationFrame(() => panel.classList.add('is-active'));
+      } else if(panel.classList.contains('is-active')){
+        panel.classList.remove('is-active');
+        const done = () => { panel.hidden = true; panel.removeEventListener('transitionend', done); };
+        panel.addEventListener('transitionend', done);
+        setTimeout(done, 500);
+      } else {
+        panel.hidden = true;
+      }
+    });
+    if(focusTab){
+      const t = document.querySelector(`.menu-tab[data-target="${id}"]`);
+      if(t) t.focus();
+    }
+  }
+
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => activate(tab.dataset.target, false));
+    tab.addEventListener('keydown', (e) => {
+      if(e.key === 'ArrowRight' || e.key === 'ArrowLeft'){
+        e.preventDefault();
+        const dir = e.key === 'ArrowRight' ? 1 : -1;
+        const next = tabs[(i + dir + tabs.length) % tabs.length];
+        activate(next.dataset.target, true);
+      }
+    });
+  });
+})();
+
+
+// EMBER & IVY — gallery lightbox
+(function(){
+  const items = Array.from(document.querySelectorAll('[data-gallery-item]'));
+  const lightbox = document.querySelector('.lightbox');
+  if(!items.length || !lightbox) return;
+
+  const img = lightbox.querySelector('.lightbox__img');
+  const caption = lightbox.querySelector('.lightbox__caption');
+  const closeBtn = lightbox.querySelector('.lightbox__close');
+  const prevBtn = lightbox.querySelector('.lightbox__nav--prev');
+  const nextBtn = lightbox.querySelector('.lightbox__nav--next');
+  let index = 0;
+  let lastFocused = null;
+
+  function show(i){
+    index = (i + items.length) % items.length;
+    const el = items[index];
+    img.src = el.dataset.full || el.querySelector('img').src;
+    img.alt = el.dataset.alt || '';
+    caption.textContent = el.dataset.caption || '';
+  }
+
+  function open(i){
+    lastFocused = document.activeElement;
+    show(i);
+    lightbox.classList.add('is-open');
+    lightbox.removeAttribute('hidden');
+    document.body.classList.add('no-scroll');
+    closeBtn.focus();
+  }
+
+  function close(){
+    lightbox.classList.remove('is-open');
+    document.body.classList.remove('no-scroll');
+    setTimeout(() => lightbox.setAttribute('hidden',''), 250);
+    if(lastFocused) lastFocused.focus();
+  }
+
+  items.forEach((el, i) => {
+    el.addEventListener('click', () => open(i));
+    el.addEventListener('keydown', (e) => {
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); open(i); }
+    });
+  });
+
+  closeBtn.addEventListener('click', close);
+  prevBtn.addEventListener('click', () => show(index - 1));
+  nextBtn.addEventListener('click', () => show(index + 1));
+  lightbox.addEventListener('click', (e) => { if(e.target === lightbox) close(); });
+
+  window.addEventListener('keydown', (e) => {
+    if(!lightbox.classList.contains('is-open')) return;
+    if(e.key === 'Escape') close();
+    if(e.key === 'ArrowRight') show(index + 1);
+    if(e.key === 'ArrowLeft') show(index - 1);
+  });
+
+  // swipe support
+  let touchStartX = null;
+  lightbox.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; }, { passive: true });
+  lightbox.addEventListener('touchend', (e) => {
+    if(touchStartX === null) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    if(Math.abs(dx) > 40){ dx > 0 ? show(index - 1) : show(index + 1); }
+    touchStartX = null;
+  }, { passive: true });
+})();
+
+
+// EMBER & IVY — custom cursor + magnetic buttons (desktop only)
+(function(){
+  const isTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(isTouch || reduced) return;
+
+  const cursor = document.createElement('div');
+  cursor.className = 'cursor';
+  document.body.appendChild(cursor);
+  document.body.classList.add('cursor-enabled');
+
+  let mouseX = -100, mouseY = -100, curX = -100, curY = -100;
+  window.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX; mouseY = e.clientY;
+    cursor.classList.add('cursor--ready');
+  });
+
+  function raf(){
+    curX += (mouseX - curX) * 0.22;
+    curY += (mouseY - curY) * 0.22;
+    cursor.style.transform = `translate(${curX}px, ${curY}px) translate(-50%,-50%)`;
+    requestAnimationFrame(raf);
+  }
+  raf();
+
+  const viewTargets = document.querySelectorAll('[data-cursor="view"]');
+  const reserveTargets = document.querySelectorAll('[data-cursor="reserve"]');
+
+  function bind(list, label){
+    list.forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        cursor.classList.add('is-expanded');
+        cursor.setAttribute('data-label', label);
+      });
+      el.addEventListener('mouseleave', () => {
+        cursor.classList.remove('is-expanded');
+      });
+    });
+  }
+  bind(viewTargets, 'View');
+  bind(reserveTargets, 'Reserve');
+
+  // Magnetic buttons
+  document.querySelectorAll('[data-magnetic]').forEach(btn => {
+    btn.addEventListener('mousemove', (e) => {
+      const r = btn.getBoundingClientRect();
+      const x = e.clientX - r.left - r.width / 2;
+      const y = e.clientY - r.top - r.height / 2;
+      btn.style.transform = `translate(${x * 0.25}px, ${y * 0.35}px)`;
+    });
+    btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
+  });
+})();
+
+
+// EMBER & IVY — reservation form (prototype, no real booking backend)
+(function(){
+  const form = document.querySelector('.reserve-form');
+  if(!form) return;
+
+  const panel = document.querySelector('.reserve-panel');
+  const successTpl = document.getElementById('reserve-success-template');
+  const submitBtn = form.querySelector('.reserve-form__submit button');
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = form.querySelector('#res-name').value.trim() || 'Guest';
+    const firstName = name.split(' ')[0];
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Checking availability…';
+
+    setTimeout(() => {
+      const successNode = successTpl.content.cloneNode(true);
+      successNode.querySelector('[data-success-name]').textContent = firstName;
+      form.replaceWith(successNode);
+    }, 900);
+  });
+})();
+
+
+// EMBER & IVY — main orchestrator
+(function(){
+  const loader = document.querySelector('.loader');
+  const body = document.body;
+
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      body.classList.add('is-loaded');
+      if(loader){
+        loader.classList.add('is-hidden');
+        setTimeout(() => loader.remove(), 900);
+      }
+    }, 450);
+  });
+
+  // Fallback in case load event is slow/blocked
+  setTimeout(() => { body.classList.add('is-loaded'); }, 2500);
+
+  // Lightweight parallax for intro + signature imagery (transform/opacity only)
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduced){
+    const parallaxEls = document.querySelectorAll('[data-parallax]');
+    if(parallaxEls.length){
+      let ticking = false;
+      const update = () => {
+        const vh = window.innerHeight;
+        parallaxEls.forEach(el => {
+          const rect = el.getBoundingClientRect();
+          const progress = (rect.top + rect.height / 2 - vh / 2) / vh;
+          const strength = parseFloat(el.getAttribute('data-parallax')) || 18;
+          el.style.transform = `translateY(${progress * strength}px) scale(1.001)`;
+        });
+        ticking = false;
+      };
+      window.addEventListener('scroll', () => {
+        if(!ticking){ requestAnimationFrame(update); ticking = true; }
+      }, { passive: true });
+      update();
+    }
+  }
+
+  // Current year in footer
+  const yearEl = document.querySelector('[data-year]');
+  if(yearEl) yearEl.textContent = new Date().getFullYear();
+})();
+
+</script>
+</body>
+</html>
